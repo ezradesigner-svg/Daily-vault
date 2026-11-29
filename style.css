@@ -1,0 +1,55 @@
+:root {
+  --bg: #0f2a2c; --panel: #173a3e; --line: #2c5a5f; --ink: #e8efe4; --dim: #9db8b5;
+  --brass: #e0a93b; --good: #4ade80; --near: #fbbf24; --miss: #35565a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.45 ui-rounded, "Avenir Next", "Trebuchet MS", system-ui, sans-serif; }
+main { max-width: 420px; margin: 0 auto; padding: 14px 14px 28px; }
+header { display: flex; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 1.5rem; margin: 0; letter-spacing: .01em; }
+h1 span { color: var(--brass); }
+h2 { font-size: 1rem; margin: 22px 0 8px; }
+.streak { font-weight: 700; color: var(--brass); }
+.msg { min-height: 1.4em; margin: 6px 0 10px; color: var(--dim); }
+
+.board { display: grid; gap: 7px; padding: 12px; background: var(--panel);
+  border: 2px solid var(--line); border-radius: 18px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pegs { display: flex; gap: 8px; }
+.peg { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 1.15rem; font-weight: 800; color: #10282c; border: 2px dashed var(--line); background: transparent; }
+.peg.filled { border: 2px solid rgba(0,0,0,.25); }
+.peg.reveal { animation: pop .28s ease-out backwards; }
+.pins { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 34px; }
+.pin { width: 14px; height: 14px; border-radius: 50%; background: var(--miss); }
+.pin.exact { background: var(--good); }
+.pin.part { background: var(--near); }
+.row.active .peg:not(.filled) { border-color: var(--brass); }
+
+.palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; }
+.palette button { aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(0,0,0,.3);
+  font-size: 1.2rem; font-weight: 800; color: #10282c; cursor: pointer; }
+.palette button:active { transform: scale(.92); }
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+button { font: inherit; }
+.primary, .ghost, .share { flex: 1; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+.primary { background: var(--brass); color: #2a1d00; border: 0; }
+.primary:disabled { opacity: .4; cursor: default; }
+.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.share { background: var(--ink); color: #10282c; border: 0; width: 100%; margin-top: 10px; }
+.share:disabled { opacity: .5; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.result { margin-top: 14px; padding: 14px; background: var(--panel); border-radius: 14px; border: 2px solid var(--brass); }
+.result p { margin: 0 0 6px; }
+.secret { margin-top: 8px; }
+.lb ol { margin: 0; padding-left: 1.4em; }
+.lb li { padding: 2px 0; }
+.lb li span { color: var(--dim); }
+.help { color: var(--dim); font-size: .85rem; margin-top: 18px; }
+[hidden] { display: none !important; }
+
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .peg.reveal { animation: none; } }

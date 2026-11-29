@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandi Harian</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Brankas <span id="no"></span></h1>
+      <div class="streak" id="streak" aria-label="Streak"></div>
+    </header>
+    <p id="msg" class="msg" role="status">Memuat…</p>
+    <section id="board" class="board" aria-label="Papan tebakan"></section>
+    <section id="controls">
+      <div id="palette" class="palette" aria-label="Pilih simbol"></div>
+      <div class="actions">
+        <button id="del" class="ghost">Hapus</button>
+        <button id="send" class="primary" disabled>Coba buka</button>
+      </div>
+    </section>
+    <section id="result" class="result" hidden></section>
+    <section class="lb">
+      <h2>Pembuka tercepat hari ini</h2>
+      <ol id="lb"></ol>
+    </section>
+    <p class="help">🟢 simbol dan posisi benar &nbsp; 🟡 simbol benar, posisi salah. Simbol boleh berulang.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
